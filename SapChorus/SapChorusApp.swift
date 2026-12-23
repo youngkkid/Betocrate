@@ -21,7 +21,7 @@ struct Entry:View{
             }
         }.animation(reduce ? nil:.easeOut(duration:0.25),value:model.newBadge)
             .task{try? await Task.sleep(for:.milliseconds(600));withAnimation(reduce ? nil:.easeOut(duration:0.22)){splash=false}}
-            .alert("SapChorus",isPresented:Binding(get:{model.error != nil},set:{if !$0{model.error=nil}})){Button("OK",role:.cancel){model.error=nil}}message:{Text(model.error ?? "")}
+            .alert("Sap Chorus",isPresented:Binding(get:{model.error != nil},set:{if !$0{model.error=nil}})){Button("OK",role:.cancel){model.error=nil}}message:{Text(model.error ?? "")}
     }
 }
 struct Splash:View{
@@ -30,7 +30,7 @@ struct Splash:View{
     var body:some View{
         VStack(spacing:16){
             Image(systemName:"pencil.tip.crop.circle").font(.system(size:65,weight:.thin)).foregroundStyle(Ink.copper)
-            Text("SapChorus").font(.system(.largeTitle,design:.serif,weight:.heavy))
+            Text("Sap Chorus").font(.system(.largeTitle,design:.serif,weight:.heavy))
             VStack(alignment:.leading,spacing:6){ForEach(0..<3){i in Rectangle().fill(Ink.copper).frame(width:reveal || reduce ? CGFloat([112,82,97][i]):12,height:2)}}
             Text("WRITE · REVISE · SPEAK").font(.caption.monospaced()).tracking(2)
         }.foregroundStyle(Ink.green).frame(maxWidth:.infinity,maxHeight:.infinity).background(Ink.paper.ignoresSafeArea())

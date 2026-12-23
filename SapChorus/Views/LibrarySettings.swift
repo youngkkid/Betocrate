@@ -37,10 +37,15 @@ struct Settings:View{
                 Picker("Paper style",selection:$model.ruled){Text("Ruled").tag(true);Text("Plain").tag(false)}.pickerStyle(.segmented)
                 Text("Changes the lines on the saved manuscript folio.").font(.caption)
             }
+            SectionPaper {
+                Text("PRIVACY").font(.caption.monospaced().weight(.bold)).foregroundStyle(Ink.copper)
+                NavigationLink { PrivacyPolicyView() } label: { Label("Privacy Policy", systemImage:"doc.text") }.frame(minHeight:44).accessibilityIdentifier("privacyPolicy")
+                NavigationLink { PrivacyPolicyView(online:false) } label: { Text("Read policy offline").font(.caption) }.frame(minHeight:44).accessibilityIdentifier("privacyPolicyOffline")
+            }
             SectionPaper{
                 Text("LOCAL NOTEBOOK").font(.caption.monospaced().weight(.bold)).foregroundStyle(Ink.copper)
-                Text("Poems and rehearsal takes are stored on this device. SapChorus does not record audio, request microphone access, or send data anywhere.")
-                Text("SapChorus 1.0").font(.caption.monospaced())
+                Text("Poems and rehearsal takes are stored on this device. Sap Chorus does not record audio, request microphone access, or send saved records or notes anywhere.")
+                Text("Sap Chorus 1.0").font(.caption.monospaced())
             }
         }.navigationTitle("").navigationBarTitleDisplayMode(.inline)
     }
