@@ -10,3 +10,9 @@ QA source hardening: directly read archive, only Cocoa fileReadNoSuchFile starts
 Final exact-source Debug, sim Release, unsigned generic device Release all BUILD SUCCEEDED; 4 unit + 1 UI test PASS, zero failures. Final source tested again on iPhone17e iOS26.5 after hardening; actual Bundle ID, display name and minimum target 18.0 checked. Sample strings absent in final Release. No iOS18 runtime; syllables explicitly heuristic, no automated rhyme inference or microphone. Final screenshots and result bundles preserved; only own derived caches removed and designated 17e shut down.
 
 Repository packaging: QA evidence (logs, screenshots and result bundles) is retained locally under `QA/` and intentionally excluded from public source control.
+
+## iPhone-only destination compatibility — 2026-12-23
+- Xcode build settings verified for the app target in Debug and Release: TARGETED_DEVICE_FAMILY = 1 (iPhone), SUPPORTED_PLATFORMS = iphoneos iphonesimulator, SUPPORTS_MACCATALYST = NO, SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO, SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO. Original bundle ID and iOS 18.0 deployment target retained.
+- Exact intended revision: simulator Release build **PASS**; unsigned generic iPhone Release build **PASS**; both generated Info.plist UIDeviceFamily = [1]. No native iPad destination is declared. Xcode can list iPad as an executable compatibility destination even for an iPhone-only app.
+- Independent compatibility check, iPad Air 11-inch (M4), iOS 26.5 simulator: exact unmodified Release app installed, launched and relaunched alive; core interaction flow **PASS** (36.141s): poem creation, line atlas, relaunch and saved poem. No crash observed in these paths.
+- This is simulator compatibility smoke/interaction testing, not native iPad layout validation, exhaustive crash assurance, physical iPad testing, an iOS 18 runtime run (not installed), or App Store review. Temporary build and test outputs are not added to source control.
