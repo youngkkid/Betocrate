@@ -68,8 +68,8 @@ import Foundation
 #if DEBUG
 @MainActor func previewDesk()->DeskModel{
     let id=UUID().uuidString
-    let url=FileManager.default.temporaryDirectory.appendingPathComponent("SapChorusPreview-"+id).appendingPathComponent("book.json")
-    let desk=DeskModel(store:.init(url:url),prefs:UserDefaults(suiteName:"SapChorusPreview-"+id) ?? .standard)
+    let url=FileManager.default.temporaryDirectory.appendingPathComponent("BetocratePreview-"+id).appendingPathComponent("book.json")
+    let desk=DeskModel(store:.init(url:url),prefs:UserDefaults(suiteName:"BetocratePreview-"+id) ?? .standard)
     _=desk.save(Manuscript(title:"A lantern in the garden",collection:"Evening",notes:"Read slowly.",stanzas:[Stanza(lines:[VerseLine(text:"The lantern wakes",rhyme:"A"),VerseLine(text:"The branch bends",rhyme:"B")])]))
     _=desk.record(RehearsalTake(title:"A lantern in the garden",words:6,seconds:12))
     desk.newBadge=nil

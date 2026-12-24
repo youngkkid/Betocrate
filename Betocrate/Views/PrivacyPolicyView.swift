@@ -44,7 +44,7 @@ struct PrivacyPolicyView: View {
             }
             .padding(.horizontal, 16).padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .foregroundStyle(Ink.green).background(Ink.paper)
+            .foregroundStyle(Ink.text).background(Ink.paper)
             Divider()
             Reader(request: request) { phase = $0 }
                 .accessibilityIdentifier("privacyWebView")

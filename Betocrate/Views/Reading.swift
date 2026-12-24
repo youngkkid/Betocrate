@@ -15,7 +15,7 @@ struct Rehearsal:View{
         Folio{
             Chapter(number:"III / Reading rehearsal",title:poem.title,subtitle:"Time a reading without recording your voice.")
             SectionPaper{
-                Text(timer.running ? "ACTIVE READING":"READING TIMER").font(.caption.monospaced().weight(.bold)).foregroundStyle(Ink.copper)
+                Text(timer.running ? "ACTIVE READING":"READING TIMER").font(.caption.monospaced().weight(.bold)).foregroundStyle(Ink.accentText)
                 Text(timerText(elapsed)).font(.system(.largeTitle,design:.monospaced,weight:.heavy)).monospacedDigit().accessibilityLabel("Elapsed reading time "+timerText(elapsed))
                 Text("\(countText(poem.wordCount,"word")) in this reading").font(.caption)
                 Button(timer.running ? "Pause":(elapsed>0 ? "Resume":"Start reading")){
@@ -64,7 +64,7 @@ struct Archive:View{
             ForEach(model.notebook.takes.sorted(by:{$0.date>$1.date})){take in
                 Button{select(take.id)}label:{
                     SectionPaper{
-                        Text(take.date.formatted(.dateTime.month(.abbreviated).day().hour().minute().locale(Locale(identifier:"en_US")))).font(.caption.monospaced()).foregroundStyle(Ink.copper)
+                        Text(take.date.formatted(.dateTime.month(.abbreviated).day().hour().minute().locale(Locale(identifier:"en_US")))).font(.caption.monospaced()).foregroundStyle(Ink.accentText)
                         Text(take.title).font(.system(.title2,design:.serif,weight:.bold))
                         Text("\(timerText(take.seconds)) · \(countText(take.words,"word")) · \(paceText(take))").font(.caption)
                     }
@@ -91,7 +91,7 @@ struct TakeFolio:View{
             if let take=model.notebook.takes.first(where:{$0.id==id}){
                 Chapter(number:"Take / annotations",title:take.title,subtitle:take.date.formatted(.dateTime.month(.wide).day().year().locale(Locale(identifier:"en_US"))))
                 SectionPaper{
-                    Text(paceText(take)).font(.system(.largeTitle,design:.serif,weight:.heavy)).foregroundStyle(Ink.copper)
+                    Text(paceText(take)).font(.system(.largeTitle,design:.serif,weight:.heavy)).foregroundStyle(Ink.accentText)
                     Text("\(countText(take.words,"word")) in \(timerText(take.seconds)) of active time")
                     Text("Pace uses the poem's word count at the time of this take. It is not speech recognition.").font(.caption)
                 }

@@ -1,5 +1,5 @@
 import XCTest
-@testable import SapChorus
+@testable import Betocrate
 final class VerseTests:XCTestCase{
     func testMetrics(){
         XCTAssertEqual(VerseMetrics.words("A quiet winter door"),4)

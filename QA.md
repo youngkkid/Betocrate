@@ -1,4 +1,6 @@
-# SapChorus verification (developer)
+# Betocrate verification (developer)
+
+## Verification before the Betocrate rebrand
 - Xcode 27.3 / SDK 27.3; Debug iOS Simulator build PASS; Release simulator PASS; generic unsigned device Release PASS. Actual Info.plist CFBundleIdentifier com.maplecelesta.sapchorus, CFBundleDisplayName SapChorus, MinimumOSVersion 18.0. Debug-only sample strings absent from Release. Original opaque icon 1024x1024. Privacy manifest contains only UserDefaults reason CA92.1; no microphone, account, backend, network integration, or collection. No App Store action.
 - iPhone 17e / iOS 26.5 serial test 5/5 passed: four unit tests (word/heuristic examples and WPM, stanza/line reorder and validation, monotonic pause/resume arithmetic, persistence/earned status/corrupt read protection); one UI test (blank-title rejection, create poem with keyboard dismissal, line atlas, active rehearsal pause/resume/save, relaunch archive). UI 31.942 sec. Initial compile errors in catch shadowing and destination type fixed; log retained. Current tests no invalid-frame warning.
 - Evidence: QA/evidence Debug/device/Release/test logs and Tests.xcresult, LineAtlas screenshot.

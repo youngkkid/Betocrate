@@ -1,5 +1,5 @@
 import XCTest
-final class SapChorusUITests:XCTestCase{
+final class BetocrateUITests:XCTestCase{
     func testWriteAndRead(){
         let app=XCUIApplication();app.launch()
         if app.buttons["Continue"].waitForExistence(timeout:4){app.buttons["Continue"].tap();app.buttons["Open notebook"].tap()}

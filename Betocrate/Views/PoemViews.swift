@@ -26,7 +26,7 @@ struct PoemEditor:View{
                 let sIndex=draft.stanzas.firstIndex(where:{$0.id==sID}) ?? 0
                 SectionPaper{
                     HStack{
-                        Text("STANZA \(sIndex+1)").font(.caption.monospaced().weight(.bold)).foregroundStyle(Ink.copper)
+                        Text("STANZA \(sIndex+1)").font(.caption.monospaced().weight(.bold)).foregroundStyle(Ink.accentText)
                         Spacer()
                         control("arrow.up","Move stanza up",disabled:sIndex==0){field=nil;draft.moveStanza(sID,by:-1)}
                         control("arrow.down","Move stanza down",disabled:sIndex==draft.stanzas.count-1){field=nil;draft.moveStanza(sID,by:1)}
@@ -36,7 +36,7 @@ struct PoemEditor:View{
                         let lIndex=stanza.lines.firstIndex(where:{$0.id==lID}) ?? 0
                         VStack(alignment:.leading,spacing:5){
                             HStack(alignment:.top,spacing:6){
-                                Text(String(format:"%02d",lIndex+1)).font(.caption.monospaced()).foregroundStyle(Ink.copper).padding(.top,9)
+                                Text(String(format:"%02d",lIndex+1)).font(.caption.monospaced()).foregroundStyle(Ink.accentText).padding(.top,9)
                                 TextField("Write a line",text:$line.text,axis:.vertical).font(.system(.body,design:.serif)).lineLimit(1...5)
                                     .padding(8).background(Ink.paper).focused($field,equals:lID.uuidString)
                                     .accessibilityLabel("Stanza \(sIndex+1), line \(lIndex+1)").accessibilityIdentifier("lineText")
@@ -69,7 +69,7 @@ struct PoemEditor:View{
     }
     func control(_ icon:String,_ label:String,disabled:Bool,action:@escaping()->Void)->some View{
         Button(action:action){Image(systemName:icon).font(.subheadline.weight(.semibold)).frame(width:44,height:44)}
-            .buttonStyle(.plain).foregroundStyle(Ink.copper).opacity(disabled ? 0.35:1).disabled(disabled).accessibilityLabel(label)
+            .buttonStyle(.plain).foregroundStyle(Ink.accentText).opacity(disabled ? 0.35:1).disabled(disabled).accessibilityLabel(label)
     }
     func save(){field=nil;if model.save(draft){dismiss()}}
 }
@@ -85,7 +85,7 @@ struct PoemFolio:View{
                 Chapter(number:poem.collection.isEmpty ? "Loose leaf":poem.collection,title:poem.title,subtitle:"\(countText(poem.stanzas.count,"stanza")) · \(countText(poem.lines.count,"line")) · \(countText(poem.wordCount,"word"))")
                 SectionPaper{
                     ForEach(Array(poem.stanzas.enumerated()),id:\.element.id){pair in
-                        Text("0\(pair.offset+1)").font(.caption.monospaced()).foregroundStyle(Ink.copper)
+                        Text("0\(pair.offset+1)").font(.caption.monospaced()).foregroundStyle(Ink.accentText)
                         ForEach(pair.element.lines){line in
                             VStack(alignment:.leading,spacing:7){
                                 Text(line.text.isEmpty ? "—":line.text).font(.system(.title3,design:.serif)).fixedSize(horizontal:false,vertical:true)
@@ -119,7 +119,7 @@ struct LineAtlas:View{
                 }
                 ForEach(Array(poem.stanzas.enumerated()),id:\.element.id){pair in
                     SectionPaper{
-                        Text("STANZA \(pair.offset+1)").font(.caption.monospaced().weight(.bold)).foregroundStyle(Ink.copper)
+                        Text("STANZA \(pair.offset+1)").font(.caption.monospaced().weight(.bold)).foregroundStyle(Ink.accentText)
                         ForEach(Array(pair.element.lines.enumerated()),id:\.element.id){item in
                             VStack(alignment:.leading,spacing:5){
                                 Text(item.element.text.isEmpty ? "(Blank line)":item.element.text).font(.system(.body,design:.serif))
@@ -128,7 +128,7 @@ struct LineAtlas:View{
                                     Spacer(minLength:3)
                                     if !item.element.rhyme.isEmpty{Text(item.element.rhyme).font(.caption.monospaced().weight(.bold)).padding(6).background(Ink.paper)}
                                 }
-                                if model.estimates{Text("~\(VerseMetrics.syllables(item.element.text)) syllables").font(.caption).foregroundStyle(Ink.copper)}
+                                if model.estimates{Text("~\(VerseMetrics.syllables(item.element.text)) syllables").font(.caption).foregroundStyle(Ink.accentText)}
                             }.padding(.vertical,6)
                             Divider()
                         }
@@ -138,7 +138,7 @@ struct LineAtlas:View{
             }else{Blank(title:"Poem unavailable",description:"This manuscript was removed.")}
         }.navigationTitle("").navigationBarTitleDisplayMode(.inline)
     }
-    func metric(_ name:String,_ n:Int)->some View{HStack{Text(name).font(.body);Spacer();Text("\(n)").font(.title2.monospacedDigit().weight(.heavy)).foregroundStyle(Ink.copper)}}
+    func metric(_ name:String,_ n:Int)->some View{HStack{Text(name).font(.body);Spacer();Text("\(n)").font(.title2.monospacedDigit().weight(.heavy)).foregroundStyle(Ink.accentText)}}
 }
 struct Collections:View{
     @EnvironmentObject var model:DeskModel
