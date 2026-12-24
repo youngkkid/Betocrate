@@ -43,7 +43,7 @@ struct Welcome:View{
     @State private var page=0
     var body:some View{
         Folio{
-            HStack{Text("SAP / CHORUS").font(.caption.monospaced().weight(.bold)).tracking(3);Spacer();Text("0\(page+1) / 02").font(.caption.monospaced())}
+            HStack{Text("BETOCRATE").font(.caption.monospaced().weight(.bold)).tracking(3);Spacer();Text("0\(page+1) / 02").font(.caption.monospaced())}
             SectionPaper{
                 Image(systemName:page==0 ? "pencil.line":"hourglass").font(.system(size:58,weight:.thin)).foregroundStyle(Ink.accentText).accessibilityHidden(true)
                 Text(page==0 ? "Give the line room to breathe." : "Read what you have written.").font(.system(.largeTitle,design:.serif,weight:.heavy))
