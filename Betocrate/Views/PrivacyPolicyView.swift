@@ -3,10 +3,10 @@ import WebKit
 
 /// The dedicated policy reader is intentionally not a general browser.
 struct PrivacyPolicyView: View {
-    private static let policyURL = URL(string: "https://youngkkid.github.io/ios-app-privacy-policies/sap-chorus/")!
+    private static let policyURL = URL(string: "https://betocrate-privacy.felinecord7.chatgpt.site/")!
     private static let externalLinks: Set<String> = [
-        "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages",
-        "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+        "https://openai.com/policies/privacy-policy/",
+        "https://www.cloudflare.com/privacypolicy/",
         "https://github.com/youngkkid/ios-app-privacy-policies/issues"
     ]
     private struct Request: Equatable {
